@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: radar-bugs
@@ -5,14 +6,21 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     plan: starter
+
     disk:
       name: radar-data
       mountPath: /opt/render/project/src/data
       sizeGB: 1
+
     envVars:
       - key: SECRET_KEY
         generateValue: true
+
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+
       - key: RUN_SCHEDULER
         value: "true"
+
       - key: SCAN_INTERVAL_MINUTES
         value: "30"
