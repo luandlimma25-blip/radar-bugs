@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>RADAR BUGS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>📡 RADAR BUGS</h1>
+      <p>Monitor inteligente de preços</p>
+    </div>
+    <span id="status" class="status">Aguardando</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="muted">MONITORAMENTO</p>
+      <div class="hero-line">
+        <strong id="timer">--:--</strong>
+        <span id="lastScan">Nenhuma verificação realizada</span>
+      </div>
+      <div class="actions">
+        <button id="startBtn">Iniciar radar</button>
+        <button id="stopBtn" class="secondary">Pausar</button>
+      </div>
+      <p class="hint">Verificação a cada 60 segundos, enquanto a página estiver aberta e visível.</p>
+    </section>
+
+    <section class="stats">
+      <article>
+        <span>Produtos</span>
+        <strong id="productCount">0</strong>
+      </article>
+      <article>
+        <span>Oportunidades</span>
+        <strong id="alertCount">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Adicionar produto</h2>
+      <form id="productForm">
+        <label for="query">Nome do produto</label>
+        <input id="query" required maxlength="100"
+          placeholder="Ex.: Samsung Galaxy S25">
+
+        <label for="maxPrice">Preço máximo desejado (R$)</label>
+        <input id="maxPrice" type="number" min="0" step="0.01"
+          placeholder="Ex.: 2500">
+
+        <label for="dropPercent">Queda mínima para alerta (%)</label>
+        <input id="dropPercent" type="number" min="1" max="90"
+          value="20" required>
+
+        <button type="submit">+ Adicionar ao radar</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Produtos monitorados</h2>
+        <button id="scanBtn" class="secondary small">Verificar agora</button>
+      </div>
+      <div id="products">
+        <p class="empty">Nenhum produto cadastrado.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🚨 Oportunidades encontradas</h2>
+      <div id="alerts">
+        <p class="empty">Nenhum alerta encontrado.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Histórico de verificações</h2>
+      <div id="history">
+        <p class="empty">O histórico aparecerá aqui.</p>
+      </div>
+    </section>
+
+    <footer>
+      RADAR BUGS · Versão experimental · Mercado Livre
+      <p>Os preços são informativos. Confira o anúncio antes de comprar.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
